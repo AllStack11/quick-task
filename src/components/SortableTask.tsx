@@ -55,7 +55,7 @@ export function SortableTask({
     <div
       ref={setNodeRef}
       style={style}
-      className={`bg-black border ${
+      className={`menu-container bg-black border ${
         isDragging ? 'border-cyan-400 shadow-lg shadow-cyan-400/50' : 
         isActive ? 'border-cyan-400' : 'border-green-400'
       } p-4 transition-all duration-300 hover:border-cyan-400 hover:shadow-lg hover:shadow-green-400/20 cursor-grab active:cursor-grabbing`}
@@ -71,7 +71,10 @@ export function SortableTask({
           />
           <div className="flex space-x-2">
             <button
-              onClick={() => onSaveTask(task.id)}
+              onClick={(e) => {
+                e.stopPropagation();
+                onSaveTask(task.id);
+              }}
               className="p-2 bg-green-600 text-black hover:bg-green-500 transition-colors"
               title="Save"
             >
@@ -80,7 +83,10 @@ export function SortableTask({
               </svg>
             </button>
             <button
-              onClick={() => onCancelEditing(task.id)}
+              onClick={(e) => {
+                e.stopPropagation();
+                onCancelEditing(task.id);
+              }}
               className="p-2 bg-red-600 text-black hover:bg-red-500 transition-colors"
               title="Cancel"
             >
@@ -99,6 +105,7 @@ export function SortableTask({
               {...listeners}
               className="text-green-400 hover:text-cyan-400 transition-colors cursor-grab active:cursor-grabbing"
               title="Drag to reorder"
+              onClick={(e) => e.stopPropagation()}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8h16M4 16h16" />
@@ -108,7 +115,10 @@ export function SortableTask({
           </div>
           <div className="flex items-center space-x-2">
             <button
-              onClick={() => onToggleComplete(task.id)}
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleComplete(task.id);
+              }}
               className="p-2 bg-green-600 text-black hover:bg-green-500 transition-colors"
               title="Mark Complete"
             >
@@ -119,7 +129,8 @@ export function SortableTask({
             {openMenuId === task.id ? (
               <>
                 <button
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.stopPropagation();
                     onStartEditing(task.id);
                     setOpenMenuId(null);
                   }}
@@ -131,7 +142,8 @@ export function SortableTask({
                   </svg>
                 </button>
                 <button
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.stopPropagation();
                     onDeleteTask(task.id);
                     setOpenMenuId(null);
                   }}
@@ -143,7 +155,10 @@ export function SortableTask({
                   </svg>
                 </button>
                 <button
-                  onClick={() => setOpenMenuId(null)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setOpenMenuId(null);
+                  }}
                   className="p-2 bg-gray-600 text-black hover:bg-gray-500 transition-colors"
                   title="Close"
                 >
@@ -154,7 +169,10 @@ export function SortableTask({
               </>
             ) : (
               <button
-                onClick={() => setOpenMenuId(task.id)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setOpenMenuId(task.id);
+                }}
                 className="p-2 bg-cyan-600 text-black hover:bg-cyan-500 transition-colors"
                 title="Options"
               >

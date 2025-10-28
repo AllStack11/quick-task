@@ -44,7 +44,7 @@ export function useTasks() {
     setTasks(prevTasks => prevTasks.map(task => task.id === id ? { ...task, text: task.originalText || task.text, isEditing: false } : task))
   }
   const toggleComplete = (id: number) => {
-    setTasks(prevTasks => prevTasks.map(task => task.id === id ? {...task, completed: true}: task))
+    setTasks(prevTasks => prevTasks.map(task => task.id === id ? {...task, completed: !task.completed}: task))
   }
 
   const reorderTasks = (activeId: number, overId: number) => {
